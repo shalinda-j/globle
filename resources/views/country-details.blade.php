@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $country->name . ' - ImmiEx')
+@section('title', $country->name . ' — ' . ($settings->site_name ?? 'Jayalath Global'))
 
 @section('content')
 

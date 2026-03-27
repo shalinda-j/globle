@@ -81,11 +81,11 @@
                                 <li><a href="{{ $link->url && !str_starts_with($link->url, 'http') && !str_starts_with($link->url, 'mailto:') && !str_starts_with($link->url, 'tel:') ? url($link->url) : $link->url }}">{{ $link->label }}</a></li>
                             @endforeach
                         @else
-                            <li><a href="{{ route('about') }}">About ImmiEx</a></li>
+                            <li><a href="{{ route('about') }}">About {{ $settings->site_name ?? 'Us' }}</a></li>
                             <li><a href="{{ route('home') }}#services">Visa Information</a></li>
                             <li><a href="{{ route('home') }}#faqs">Immigration FAQ</a></li>
                             <li><a href="{{ route('home') }}#services">Immigration Assistance</a></li>
-                            <li><a href="{{ route('home') }}#testimonials">ImmiEx Testimonials</a></li>
+                            <li><a href="{{ route('home') }}#testimonials">Testimonials</a></li>
                             <li><a href="{{ route('contact') }}">Contact Us</a></li>
                             <li><a href="#">Terms and Conditions</a></li>
                         @endisset

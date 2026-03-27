@@ -23,10 +23,21 @@ A comprehensive Laravel 12 web application for an education and visa consultancy
 ## Key Features
 - Dynamic CMS for countries, visas, courses, blog posts
 - Filament admin panel at `/admin`
-- Site-wide settings (theme, header/footer, social media)
-- Contact form submission system
+- Site-wide settings (theme, header/footer, social media, WhatsApp number, GA ID, Facebook Pixel)
+- Contact form with subject field, DB persistence, rate limiting (5/min), admin badge for new submissions
+- Newsletter subscription system with DB persistence (`newsletter_subscribers`), re-subscribe logic, rate limiting (3/min), CSV export, active-count badge in admin
+- Site-wide search at `/search?q=...` — searches posts, countries, visas, courses
+- Open Graph / Twitter Card SEO meta tags in layout
+- WhatsApp floating button (reads from site settings, wa.me link)
+- Back-to-top button
+- Gen-Z trust badge strip on homepage (social proof)
+- Inter font, modern card hover effects
+- Google Analytics & Facebook Pixel integration via site settings
+- User management resource in admin (with Spatie role assignment, password hashing)
+- Admin dashboard shows: countries, visas, courses, blog posts, new enquiries, subscriber counts
+- Role-based access: admin panel requires `admin` or `super_admin` Spatie role
 - Media management with image compression
-- Role-based access control via Filament Shield
+- Admin credentials: admin@jayalathholdings.com / password
 
 ## Development Setup
 1. `composer install`

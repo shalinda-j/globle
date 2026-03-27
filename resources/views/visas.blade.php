@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Visa Categories - ImmiEx')
+@section('title', 'Visa Categories — ' . ($settings->site_name ?? 'Jayalath Global'))
 
 @section('content')
 
@@ -27,7 +27,7 @@
         <!-- SECTION TITLE -->
         <div class="row">
             <div class="col-md-12 section-title center">
-                <h2 class="h2-xs">ImmiEx Visa Categories</h2>
+                <h2 class="h2-xs">{{ $settings->site_name ?? 'Our' }} Visa Categories</h2>
                 <p class="p-md">We provide expert assistance for a wide range of visa categories to help you achieve your immigration goals.</p>
             </div>
         </div>

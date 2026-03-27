@@ -89,9 +89,16 @@
                             @endif
                         @endforeach
 
+                        <!-- SEARCH ICON -->
+                        <li class="nl-simple" aria-haspopup="true">
+                            <a href="{{ route('search') }}" title="Search" style="padding: 0 10px;">
+                                <i class="fas fa-search" style="font-size:15px;"></i>
+                            </a>
+                        </li>
+
                         <!-- CONTACT BUTTON -->
                         <li class="nl-simple" aria-haspopup="true">
-                            <a href="{{ $settings->header_cta_link ?? route('contact') }}" class="header-btn btn-primary tra-black-hover last-link">{{ $settings->header_cta_text ?? "Let's Started" }}</a>
+                            <a href="{{ $settings->header_cta_link ?? route('contact') }}" class="header-btn btn-primary tra-black-hover last-link">{{ $settings->header_cta_text ?? "Get Started" }}</a>
                         </li>
 
                     </ul>

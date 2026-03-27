@@ -11,6 +11,7 @@ class ContactSubmission extends Model
         'email',
         'phone',
         'visa_type',
+        'subject',
         'message',
         'status',
     ];

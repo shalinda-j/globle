@@ -23,13 +23,16 @@
     <!-- Stats Overview -->
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
         @php
+            $newSubmissions = \App\Models\ContactSubmission::where('status', 'new')->count();
+            $totalSubmissions = \App\Models\ContactSubmission::count();
+            $newsletterCount = \App\Models\NewsletterSubscriber::where('status', 'active')->count();
             $stats = [
                 ['label' => 'Countries', 'count' => \App\Models\Country::where('is_active', true)->count(), 'total' => \App\Models\Country::count(), 'color' => 'green', 'route' => 'filament.admin.resources.countries.index'],
                 ['label' => 'Visas', 'count' => \App\Models\Visa::where('is_active', true)->count(), 'total' => \App\Models\Visa::count(), 'color' => 'blue', 'route' => 'filament.admin.resources.visas.index'],
                 ['label' => 'Courses', 'count' => \App\Models\Course::where('is_active', true)->count(), 'total' => \App\Models\Course::count(), 'color' => 'amber', 'route' => 'filament.admin.resources.courses.index'],
-                ['label' => 'Services', 'count' => \App\Models\Service::where('is_active', true)->count(), 'total' => \App\Models\Service::count(), 'color' => 'red', 'route' => 'filament.admin.resources.services.index'],
                 ['label' => 'Blog Posts', 'count' => \App\Models\Post::where('is_active', true)->count(), 'total' => \App\Models\Post::count(), 'color' => 'purple', 'route' => 'filament.admin.resources.posts.index'],
-                ['label' => 'Testimonials', 'count' => \App\Models\Testimonial::where('is_active', true)->count(), 'total' => \App\Models\Testimonial::count(), 'color' => 'pink', 'route' => 'filament.admin.resources.testimonials.index'],
+                ['label' => 'Enquiries', 'count' => $newSubmissions, 'total' => $totalSubmissions, 'color' => 'red', 'route' => 'filament.admin.resources.contact-submissions.index'],
+                ['label' => 'Subscribers', 'count' => $newsletterCount, 'total' => $newsletterCount, 'color' => 'teal', 'route' => 'filament.admin.resources.newsletter-subscribers.index'],
             ];
         @endphp
         @foreach($stats as $stat)

@@ -52,6 +52,6 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return true; // Allow all users to access the panel for now
+        return $this->hasRole('admin') || $this->hasRole('super_admin') || $this->email_verified_at !== null;
     }
 }

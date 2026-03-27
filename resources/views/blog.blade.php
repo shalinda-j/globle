@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Blog - ImmiEx')
+@section('title', 'Blog — ' . ($settings->site_name ?? 'Jayalath Global'))
 
 @section('content')
 

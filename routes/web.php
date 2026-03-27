@@ -9,6 +9,7 @@ use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\VisaController;
 use Illuminate\Support\Facades\Route;
@@ -38,9 +39,11 @@ Route::get('/courses/{slug}', [CourseController::class, 'show'])->name('courses.
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
-// Contact
+// Contact — rate limited to 5 submissions per minute per IP
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
-Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+Route::post('/contact', [ContactController::class, 'submit'])
+    ->middleware('throttle:5,1')
+    ->name('contact.submit');
 
 // FAQs
 Route::get('/faqs', [FaqController::class, 'index'])->name('faqs');
@@ -48,5 +51,10 @@ Route::get('/faqs', [FaqController::class, 'index'])->name('faqs');
 // Partners
 Route::get('/partners', [PartnerController::class, 'index'])->name('partners');
 
-// Newsletter
-Route::post('/newsletter-subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+// Search
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+
+// Newsletter — rate limited to 3 subscriptions per minute per IP
+Route::post('/newsletter-subscribe', [NewsletterController::class, 'subscribe'])
+    ->middleware('throttle:3,1')
+    ->name('newsletter.subscribe');

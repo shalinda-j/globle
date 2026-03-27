@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us - ImmiEx')
+@section('title', 'Contact Us — ' . ($settings->site_name ?? 'Jayalath Global'))
 
 @php
     $settings = \App\Models\SiteSetting::current();

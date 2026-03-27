@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About Us - ImmiEx')
+@section('title', 'About Us — ' . ($settings->site_name ?? 'Jayalath Global'))
 
 @section('content')
 
@@ -148,7 +148,7 @@
         <div class="row">
             <div class="col-md-12 section-title center white-color">
                 <!-- Title -->
-                <h2 class="h2-xs">Why Choose ImmiEx?</h2>
+                <h2 class="h2-xs">Why Choose {{ $settings->site_name ?? 'Us' }}?</h2>
                 <!-- Text -->
                 <p class="p-md">Cursus porta, feugiat primis in ultrice ligula risus auctor tempus dolor feugiat, felis lacinia risus interdum auctor id viverra dolor iaculis luctus placerat and massa</p>
             </div>

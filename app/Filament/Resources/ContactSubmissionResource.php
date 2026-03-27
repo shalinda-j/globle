@@ -20,6 +20,17 @@ class ContactSubmissionResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    public static function getNavigationBadge(): ?string
+    {
+        $count = static::getModel()::where('status', 'new')->count();
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
+
     public static function form(Form $form): Form
     {
         return $form
@@ -34,6 +45,9 @@ class ContactSubmissionResource extends Resource
                             ->disabled(),
                         Forms\Components\TextInput::make('visa_type')
                             ->disabled(),
+                        Forms\Components\TextInput::make('subject')
+                            ->disabled()
+                            ->columnSpanFull(),
                         Forms\Components\Textarea::make('message')
                             ->rows(4)
                             ->disabled()
@@ -69,6 +83,10 @@ class ContactSubmissionResource extends Resource
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('visa_type')
                     ->searchable()
+                    ->toggleable(),
+                Tables\Columns\TextColumn::make('subject')
+                    ->searchable()
+                    ->placeholder('—')
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('message')
                     ->limit(50)

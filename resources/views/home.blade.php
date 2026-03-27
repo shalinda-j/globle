@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'ImmiEx - Immigration and Visa Consulting')
+@section('title', ($settings->site_name ?? 'Jayalath Global') . ' — Visa & Immigration Experts')
 
 @section('content')
 
@@ -198,6 +198,22 @@
 </section><!-- END HERO-3 -->
 @endif
 
+<!-- TRUST BADGE STRIP — Gen-Z social proof -->
+<div class="trust-badge-strip">
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-12 text-center py-1">
+                <span class="badge-item"><i class="fas fa-check-circle"></i> 100% Digital Process</span>
+                <span class="badge-item"><i class="fas fa-shield-alt"></i> Licensed & Certified</span>
+                <span class="badge-item"><i class="fas fa-users"></i> 5,000+ Successful Placements</span>
+                <span class="badge-item"><i class="fas fa-ban"></i> Zero Hidden Fees</span>
+                <span class="badge-item"><i class="fas fa-headset"></i> Dedicated Support</span>
+                <span class="badge-item d-none d-md-inline-flex"><i class="fas fa-globe"></i> Operating in 8+ Countries</span>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- CALL TO ACTION-3 -->
 <section id="cta-3" class="bg-darkblue cta-section division">
     <div class="container white-color">
@@ -221,7 +237,7 @@
         <div class="row">
             <div class="col-md-12 section-title center">
                 <!-- Title -->
-                <h2 class="h2-xs darkblue-color">ImmiEx Immigration Services</h2>
+                <h2 class="h2-xs darkblue-color">{{ $settings->site_name ?? 'Our' }} Immigration Services</h2>
                 <!-- Text -->
                 <p class="p-md">We provide comprehensive immigration services to help you achieve your dreams of living and working abroad.</p>
             </div>
@@ -338,7 +354,7 @@
         <div class="row">
             <div class="col-md-12 section-title center white-color">
                 <!-- Title -->
-                <h2 class="h2-xs">Why Choose ImmiEx?</h2>
+                <h2 class="h2-xs">Why Choose {{ $settings->site_name ?? 'Us' }}?</h2>
                 <!-- Text -->
                 <p class="p-md">We have helped thousands of clients achieve their immigration goals with our professional services.</p>
             </div>
