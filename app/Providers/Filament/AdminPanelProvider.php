@@ -24,7 +24,11 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        $settings = SiteSetting::first();
+        try {
+            $settings = SiteSetting::first();
+        } catch (\Exception $e) {
+            $settings = null;
+        }
 
         return $panel
             ->default()
