@@ -43,6 +43,14 @@ A comprehensive Laravel 12 web application for an education and visa consultancy
 
 ## Important Notes
 - `AdminPanelProvider` wraps `SiteSetting::first()` in try/catch to avoid boot errors before migrations run
+- `bootstrap/app.php` uses `trustProxies(at: '*')` so HTTPS asset URLs work correctly through the Replit proxy
 - Assets are pre-built in `public/build/` for production
 - Sessions and cache use the database driver
 - Storage symlink: `public/storage` → `storage/app/public`
+
+## Bug Fixes Applied (QA Pass)
+- **JS form files** (`public/js/hero-request-form.js`, `contact-form.js`, `request-form.js`, `hero-register-form.js`): Replaced broken AJAX calls to non-existent `php/*.php` files with proper client-side validation + native form submission to Laravel routes
+- **ContactRequest**: Made `message` field `nullable` so hero forms (which have no message textarea) can submit successfully
+- **ContactController**: Added default message `'Request for free consultation'` when no message is provided (prevents DB NOT NULL violation)
+- **Layout CSRF token**: Moved `<meta name="csrf-token">` from `<body>` to `<head>` where it belongs
+- **Flash messages**: Added session-based success/error/validation alert display to the main layout, visible on all pages after form submissions

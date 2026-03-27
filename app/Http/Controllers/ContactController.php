@@ -18,7 +18,11 @@ class ContactController extends Controller
 
     public function submit(ContactRequest $request)
     {
-        $submission = ContactSubmission::create($request->validated());
+        $data = $request->validated();
+        if (empty($data['message'])) {
+            $data['message'] = 'Request for free consultation';
+        }
+        $submission = ContactSubmission::create($data);
 
         // Send email notification
         $settings = SiteSetting::first();

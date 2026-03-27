@@ -27,7 +27,7 @@ class ContactRequest extends FormRequest
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
             'visa_type' => ['nullable', 'string', 'max:255'],
-            'message' => ['required', 'string', 'max:5000'],
+            'message' => ['nullable', 'string', 'max:5000'],
         ];
     }
 
@@ -40,7 +40,7 @@ class ContactRequest extends FormRequest
             'name.required' => 'Please enter your name.',
             'email.required' => 'Please enter your email address.',
             'email.email' => 'Please enter a valid email address.',
-            'message.required' => 'Please enter your message.',
+            'message.max' => 'Your message is too long (max 5000 characters).',
         ];
     }
 }
